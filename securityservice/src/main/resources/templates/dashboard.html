@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #74b9ff, #55efc4);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background-color: #ffffff;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            background-color: #0984e3;
+            color: white;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .card-header h4 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            border-radius: 10px;
+            background-color: #dff9fb;
+            color: #2d3436;
+            border-left: 5px solid #00b894;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #2d3436;
+        }
+
+        strong {
+            color: #0984e3;
+        }
+
+        .btn-primary {
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background-color: #0984e3;
+        }
+
+        .btn-primary:hover {
+            background-color: #74b9ff;
+        }
+
+        .btn-success {
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background-color: #00b894;
+        }
+
+        .btn-success:hover {
+            background-color: #55efc4;
+        }
+
+        .btn-outline-light {
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: white;
+            color: #2d3436;
+        }
+
+        .navbar-text {
+            font-weight: 500;
+            color: #dfe6e9 !important;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-text {
+                display: block;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">Dashboard</a>
+        <div class="navbar-nav ms-auto">
+            <span class="navbar-text me-3">
+                Welcome, <span th:text="${username}">User</span>!
+            </span>
+            <form th:action="@{/logout}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <h4>User Dashboard</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success">
+                        <h5>Login Successful!</h5>
+                        <p>You are now authenticated with JWT.</p>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><strong>Username:</strong> <span th:text="${username}"></span></p>
+                            <p><strong>JWT Token Present:</strong> <span th:text="${token != null} ? 'Yes' : 'No'"></span></p>
+                        </div>
+                    </div>
+
+                    <!-- Links to Student and Professor dashboards with token -->
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-2">
+                            <a th:href="@{'http://localhost:8084/students?token=' + ${token}}"
+                               class="btn btn-primary w-100">
+                                Student Dashboard
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <a th:href="@{'http://localhost:8082/professors?token=' + ${token}}"
+                               class="btn btn-success w-100">
+                                Professor Dashboard
+                            </a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Professor Dashboard</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #2d3436;
+        }
+        h1 { text-align: center; margin-bottom: 30px; }
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 70%;
+            margin: 0 auto 30px auto;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #dfe6e9;
+            border-radius: 10px;
+        }
+        button {
+            background-color: #e17055;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background-color: #fd79a8; }
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        th, td { text-align: center; padding: 12px; }
+        th { background-color: #e17055; color: white; }
+        tr:nth-child(even) { background-color: #f1f2f6; }
+        tr:hover { background-color: #ffeaa7; }
+        a { color: #e17055; text-decoration: none; }
+        a:hover { text-decoration: underline; color: #fd79a8; }
+    </style>
+</head>
+<body>
+
+<h1>Professor Dashboard</h1>
+
+<form th:action="@{/professors(token=${token})}" th:object="${professor}" method="post">
+    <input type="hidden" th:field="*{id}" />
+    Name: <input th:field="*{name}" /> <br/>
+    Department: <input th:field="*{department}" /> <br/>
+    <button type="submit">Save</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="p : ${professors}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.department}"></td>
+        <td>
+            <a th:href="@{/professors/edit/{id}(id=${p.id}, token=${token})}">Edit</a> |
+            <a th:href="@{/professors/delete/{id}(id=${p.id}, token=${token})}">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

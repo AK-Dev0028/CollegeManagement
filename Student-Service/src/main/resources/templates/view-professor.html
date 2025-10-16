@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>View Professor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #74b9ff, #a29bfe);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: #2d3436;
+            padding-top: 50px;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            max-width: 600px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0984e3;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #2d3436;
+        }
+
+        .no-professor {
+            color: #d63031;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background-color: #0984e3;
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #74b9ff;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-4">
+    <h1>Professor Details</h1>
+
+    <div th:if="${professor != null}">
+        <p><strong>Name:</strong> <span th:text="${professor.name}"></span></p>
+        <p><strong>Department:</strong> <span th:text="${professor.department}"></span></p>
+    </div>
+
+    <div class="no-professor" th:if="${professor == null}">
+        <p>No professor assigned or professor service unreachable.</p>
+    </div>
+
+    <a th:href="@{/students(token=${token})}">Back to Student Dashboard</a>
+
+</div>
+</body>
+</html>

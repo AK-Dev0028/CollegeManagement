@@ -1,0 +1,12 @@
+2025-10-09 14:24:12.664604+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=? [42104-232]
+2025-10-09 14:24:18.056245+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=? [42104-232]
+2025-10-09 14:24:19.351639+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=? [42104-232]
+2025-10-09 14:26:32.000510+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select u1_0.id,u1_0.password,u1_0.role,u1_0.username from users u1_0 where u1_0.username=? [42104-232]
